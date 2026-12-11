@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Magic Section</Name>
+    <Assembly>C:\PATH\TO\MagicSection.dll</Assembly>
+    <AddInId>B78A1D34-555F-4E90-84E3-8B35F9F667A2</AddInId>
+    <FullClassName>MagicSection.Application</FullClassName>
+    <VendorId>JSE</VendorId>
+    <VendorDescription>Magic Section — Smart Section Automation</VendorDescription>
+  </AddIn>
+  <AddIn Type="Command">
+    <Name>Magic Section</Name>
+    <Assembly>C:\PATH\TO\MagicSection.dll</Assembly>
+    <AddInId>6B5C2F17-13A8-4F72-92B8-64C3C0A7A915</AddInId>
+    <FullClassName>MagicSection.MagicSectionCommand</FullClassName>
+    <VendorId>JSE</VendorId>
+    <VendorDescription>Magic Section — Smart Section Automation</VendorDescription>
+  </AddIn>
+</RevitAddIns>

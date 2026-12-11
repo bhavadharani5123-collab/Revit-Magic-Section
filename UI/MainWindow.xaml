@@ -1,0 +1,97 @@
+<Window x:Class="MagicSection.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Magic Section" Width="520" Height="710"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F3F6FA" FontFamily="Segoe UI" ShowInTaskbar="False">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Navy" Color="#17253A"/>
+        <SolidColorBrush x:Key="Accent" Color="#12A6B5"/>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="10,7"/>
+            <Setter Property="BorderBrush" Value="#D5DDE7"/><Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderBrush" Value="#D5DDE7"/><Setter Property="Background" Value="White"/>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="44"/><Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="16,8"/>
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#E5EBF2"/><Setter Property="Foreground" Value="#26384D"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="*"/><RowDefinition Height="74"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource Navy}" Padding="24,18">
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="MAGIC SECTION" Foreground="White" FontSize="23" FontWeight="Bold"/>
+                    <TextBlock Text="SMART VIEW AUTOMATION" Foreground="#B9C9D9" FontSize="11" Margin="1,4,0,0"/>
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#263C55" CornerRadius="8" Padding="10,7">
+                    <TextBlock Text="REVIT ADD-IN" Foreground="#7FE4E8" FontSize="10" FontWeight="Bold"/>
+                </Border>
+            </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,16">
+                <TextBlock Text="Smart Section" FontSize="19" FontWeight="SemiBold" Foreground="#17253A"/>
+                <TextBlock Text="Configure the view framing before selecting elements." Foreground="#66758A" Margin="0,4,0,18" TextWrapping="Wrap"/>
+                <TextBlock Text="SECTION NAME" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                <ComboBox x:Name="SectionNameCombo" Margin="0,0,0,4" IsEditable="True"/>
+                <TextBlock x:Name="EnrolledSectionStatus" Text="" FontSize="11" Foreground="#078A98" Margin="0,0,0,12" Visibility="Collapsed"/>
+                <TextBlock Text="SECTION FAMILY TYPE" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                <ComboBox x:Name="SectionTypeCombo" Margin="0,0,0,14" IsEditable="False">
+                    <ComboBoxItem Content="Building Section"/>
+                    <ComboBoxItem Content="Wall Section"/>
+                    <ComboBoxItem Content="Detail Section"/>
+                </ComboBox>
+                <TextBlock Text="ORIENTATION" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                <ComboBox x:Name="OrientationCombo" Margin="0,0,0,14">
+                    <ComboBoxItem Content="Automatic (View-aligned)"/>
+                    <ComboBoxItem Content="Horizontal (Screen)"/>
+                    <ComboBoxItem Content="Vertical (Screen)"/>
+                    <ComboBoxItem Content="Parallel to Element"/>
+                    <ComboBoxItem Content="Perpendicular to Element"/>
+                    <ComboBoxItem Content="Follow Enrolled Section"/>
+                </ComboBox>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="SECTION MARGIN (mm)" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                        <TextBox x:Name="MarginBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="SECTION DEPTH (mm)" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,6"/>
+                        <TextBox x:Name="DepthBox"/>
+                    </StackPanel>
+                </Grid>
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="WORKING VIEW &amp; VISIBILITY" FontSize="10" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="ReplaceExistingCheck" Content="Replace previous section with same name" IsChecked="True" Margin="0,0,0,8" Foreground="#26384D" FontWeight="SemiBold"/>
+                    <CheckBox x:Name="FollowEnrolledCheck" Content="Follow enrolled section size, direction &amp; depth" IsChecked="True" Margin="0,0,0,8" Foreground="#26384D" FontWeight="SemiBold"/>
+                    <CheckBox x:Name="PreserveVgCheck" Content="Preserve Visibility/Graphics &amp; linked models" IsChecked="True" Margin="0,0,0,8" Foreground="#26384D"/>
+                    <CheckBox x:Name="ClosePreviousCheck" Content="Close previous section view tab in Revit" IsChecked="True" Margin="0,0,0,0" Foreground="#26384D"/>
+                </StackPanel>
+                <Border Background="#E7F6F7" CornerRadius="8" Padding="12" Margin="0,2,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="ⓘ" FontSize="18" Foreground="#078A98" Margin="0,0,10,0"/>
+                        <TextBlock Text="When an enrolled section name is specified (e.g. Section 13), Magic Section preserves that section's exact size, direction, and depth, while maintaining Visibility/Graphics and display settings, seamlessly relocating it to the picked element." TextWrapping="Wrap" Foreground="#315B64" FontSize="11" Width="410" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="White" BorderBrush="#DCE3EB" BorderThickness="0,1,0,0" Padding="24,14">
+            <Grid>
+                <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Width="100" HorizontalAlignment="Left" Click="Cancel_Click"/>
+                <Button Content="Create Section" Style="{StaticResource PrimaryButton}" Width="160" HorizontalAlignment="Right" Click="Create_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

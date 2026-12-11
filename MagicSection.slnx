@@ -1,0 +1,20 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="Any CPU" />
+    <BuildType Name="Debug R24" />
+    <BuildType Name="Debug R25" />
+    <BuildType Name="Debug R26" />
+    <BuildType Name="Debug R27" />
+    <BuildType Name="Release R24" />
+    <BuildType Name="Release R25" />
+    <BuildType Name="Release R26" />
+    <BuildType Name="Release R27" />
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="MagicSection.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|Any CPU" Project="x64" />
+  </Project>
+</Solution>

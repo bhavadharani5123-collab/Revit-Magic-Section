@@ -1,0 +1,11 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>Magic Section</Name>
+        <Assembly>MagicSection\MagicSection.dll</Assembly>
+        <AddInId>B78A1D34-555F-4E90-84E3-8B35F9F667A2</AddInId>
+        <FullClassName>MagicSection.Application</FullClassName>
+        <VendorId>JSE</VendorId>
+        <VendorDescription>Magic Section — Smart Section Automation</VendorDescription>
+        <VendorEmail>admin@jseeng.in</VendorEmail>
+    </AddIn>
+</RevitAddIns>
